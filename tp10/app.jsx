@@ -26,7 +26,7 @@ export function App(){
             </tr>
             </thead>
             <tbody>
-            {list.filter(x=>x.role.toLocaleLowerCase().includes(rch.toLowerCase())).map((x,i)=>
+            {list.filter(x=>x.role.toLowerCase().includes(rch.toLowerCase())).map((x,i)=>
             <tr key={i}>
                 <td>{x.id}</td>
                 <td>{x.nom}</td>
@@ -47,7 +47,7 @@ export function App(){
             </tbody>
         </table>
         <Tetre tetre={(btn=="Ajouter")?"Nouvel utilisateur":"Modifier utilisateur"}/>
-        <form onSubmit={(e)=>{e.preventDefault();(btn=="Ajouter")?setlist([...list,{id:list.length+1,nom:u.nom,role:u.role,etat:"en cours",nbDeBlocages:0}]):setlist(list.map(x=>(x.id!=m.id)?x:{id:m.id,nom:m.nom,role:m.role,etat:"en cours",nbDeBlocages:0}))}}>
+        <form action={()=>{(btn=="Ajouter")?setlist([...list,{id:Math.max(...list.map(x=>x.id))+1,nom:u.nom,role:u.role,etat:"en cours",nbDeBlocages:0}]):setlist(list.map(x=>(x.id!=m.id)?x:{id:m.id,nom:m.nom,role:m.role,etat:"en cours",nbDeBlocages:0}))}}>
         <label>Nom complet</label><br/><br/>
         <input type="text" onChange={(e)=>{(btn=="Ajouter")?setu({nom:e.target.value}):setm({...m,nom:e.target.value})}} value={m.nom}/><br/><br/>
         <label>Role</label><br/><br/>
